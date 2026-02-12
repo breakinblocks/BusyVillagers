@@ -1,20 +1,20 @@
 package com.breakinblocks.busy_villagers;
 
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.fml.event.config.ModConfigEvent;
-import net.neoforged.neoforge.common.ModConfigSpec;
+import net.minecraftforge.common.ForgeConfigSpec;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.fml.event.config.ModConfigEvent;
 
 
-@EventBusSubscriber(modid = Busy_villagers.MODID)
+@Mod.EventBusSubscriber(modid = Busy_villagers.MODID, bus = Mod.EventBusSubscriber.Bus.MOD)
 public class Config {
-    private static final ModConfigSpec.Builder BUILDER = new ModConfigSpec.Builder();
+    private static final ForgeConfigSpec.Builder BUILDER = new ForgeConfigSpec.Builder();
 
-    private static final ModConfigSpec.IntValue RESTOCK_COOLDOWN_MINUTES;
-    private static final ModConfigSpec.IntValue RESTOCK_RESET_MINUTES;
-    private static final ModConfigSpec.IntValue MAX_RESTOCKS_PER_PERIOD;
-    private static final ModConfigSpec.BooleanValue PREVENT_VILLAGER_SLEEP;
-    private static final ModConfigSpec.BooleanValue ALWAYS_WORKING;
+    private static final ForgeConfigSpec.IntValue RESTOCK_COOLDOWN_MINUTES;
+    private static final ForgeConfigSpec.IntValue RESTOCK_RESET_MINUTES;
+    private static final ForgeConfigSpec.IntValue MAX_RESTOCKS_PER_PERIOD;
+    private static final ForgeConfigSpec.BooleanValue PREVENT_VILLAGER_SLEEP;
+    private static final ForgeConfigSpec.BooleanValue ALWAYS_WORKING;
 
     static {
         BUILDER.comment("Villager Restocking Configuration")
@@ -48,7 +48,7 @@ public class Config {
         BUILDER.pop();
     }
 
-    static final ModConfigSpec SPEC = BUILDER.build();
+    static final ForgeConfigSpec SPEC = BUILDER.build();
 
     public static int restockCooldownMinutes;
     public static int restockResetMinutes;

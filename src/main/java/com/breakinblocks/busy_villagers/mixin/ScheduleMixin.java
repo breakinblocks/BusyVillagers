@@ -17,7 +17,7 @@ public class ScheduleMixin {
      * @author BreakinBlocks
      * @reason Modify villager schedule based on config settings
      */
-    @Inject(method = "getActivityAt", at = @At("HEAD"), cancellable = true)
+    @Inject(method = "getActivityAt", at = @At("HEAD"), cancellable = true, remap = true)
     private void modifyVillagerActivity(int time, CallbackInfoReturnable<Activity> cir) {
         if (IN_MIXIN.get()) {
             return;

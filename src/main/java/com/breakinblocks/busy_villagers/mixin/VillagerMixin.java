@@ -51,4 +51,13 @@ public abstract class VillagerMixin {
             || this.numberOfRestocksToday < Config.maxRestocksPerPeriod
                 && villager.level().getGameTime() > this.lastRestockGameTime + (Config.restockCooldownMinutes * 1200L);
     }
+
+    /**
+     * @author BreakinBlocks
+     * @reason Allow iron golem spawning regardless if the villager can sleep or not
+     */
+    @Overwrite
+    private boolean golemSpawnConditionsMet(long l) {
+        return true;
+    }
 }
